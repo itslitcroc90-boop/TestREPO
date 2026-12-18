@@ -1,0 +1,32 @@
+┌──► ◆ More target words in search_terms? ◆ ─── no ───► [ Stop ] (Oval)
+           │                         │
+           │                        yes
+           │                         │
+           │                         ▼
+           │             [ Read next target_word ] (Rectangle)
+           │             [ Set count = 0 ]
+           │                         │
+           │                         ▼
+           │    ┌─► ◆ More Documents in Corpus? ◆ ─── no ──► / OUTPUT target_word, count /
+           │    │                  │                             (Parallelogram) ───► (Loop to search_terms)
+           │    │                 yes
+           │    │                  │
+           │    │                  ▼
+           │    │       [ Read next Document ] (Rectangle)
+           │    │                  │
+           │    │                  ▼
+           │    │  ┌► ◆ More Words in Document? ◆ ─── no ───┐
+           │    │  │             │                         │
+           │    │  │            yes                        │
+           │    │  │             │                         │
+           │    │  │             ▼                         │
+           │    │  │      [ Read next Word ]                 │
+           │    │  │             │                         │
+           │    │  │             ▼                         │
+           │    │  │   ◆ Word == target_word? ◆ ── yes ─► [ Add 1 to count ]
+           │    │  │             │                         │
+           │    │  │            no                         │
+           │    │  │             │                         │
+           │    │  └─────────────┴─────────────────────────┘
+           │    │                  │
+           │    └──────────────────┘
